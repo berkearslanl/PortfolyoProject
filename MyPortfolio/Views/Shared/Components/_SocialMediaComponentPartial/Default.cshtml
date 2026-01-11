@@ -1,0 +1,11 @@
+﻿@using MyPortfolio.DAL.Entities
+@model List<SocialMedia>
+<ul class="home-social">
+    @foreach (var x in Model)
+    {
+        <li>
+            <a href="@x.Url"><i class="@x.Icon" aria-hidden="true"></i><span>@x.Title</span></a>
+        </li>
+    }
+
+</ul>

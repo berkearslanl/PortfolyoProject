@@ -1,0 +1,28 @@
+﻿@model MyPortfolio.DAL.Entities.Portfolio
+@{
+    ViewData["Title"] = "NewProject";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Proje Güncelleme Sayfası</h4>
+    <form method="post">
+        <label>Proje Adı</label>
+        <input type="text" asp-for="Title" class="form-control" />
+        <br />
+        <label>Kullanılan Teknolojiler</label>
+        <input type="text" asp-for="SubTitle" class="form-control" />
+        <br />
+        <label>Resim Yolu</label>
+        <input type="text" asp-for="ImageUrl" class="form-control" />
+        <br />
+        <label>Proje Linki</label>
+        <input type="text" asp-for="Url" class="form-control" placeholder="Zorunlu Değildir"/>
+        <br />
+        <label>Proje Açıklaması</label>
+        <textarea rows="5" class="form-control" asp-for="Description"></textarea>
+        <br />
+        <button class="btn btn-outline-dark w-100">Ekle</button>
+    </form>
+</div>

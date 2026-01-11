@@ -1,0 +1,237 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<style>
+    .card-stats { border: none !important; border-radius: 12px !important; transition: transform 0.3s; }
+    .card-stats:hover { transform: translateY(-5px); }
+    .icon-big i { font-size: 3rem !important; opacity: 0.8; }
+    .card-category { font-weight: 600; font-size: 0.9rem !important; }
+    /* Özel Renk Tanımlamaları */
+    .bg-indigo { background-color: #6610f2 !important; color: white; }
+    .bg-pink { background-color: #e83e8c !important; color: white; }
+    .bg-teal { background-color: #20c997 !important; color: white; }
+    .bg-orange { background-color: #fd7e14 !important; color: white; }
+
+    .bg-dark-green {
+        background-color: #1b4d3e !important; /* Çok şık, derin bir orman yeşili */
+        color: white !important;
+    }
+    /* Kart içindeki tüm metinleri beyaz yap ve okunabilirliği artır */
+    .card-stats .numbers p.card-category {
+        color: rgba(255, 255, 255, 0.8) !important; /* Hafif şeffaf beyaz */
+        margin-bottom: 0;
+        font-size: 13px !important;
+    }
+
+    .card-stats .numbers .card-title {
+        color: #ffffff !important; /* Tam beyaz */
+        font-weight: 700 !important;
+        font-size: 1.5rem !important;
+    }
+
+    /* İkonların rengini de beyaza çekmek tasarımı bütünleştirir */
+    .card-stats .icon-big i {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+</style>
+
+
+<div class="content">
+    <div class="container-fluid">
+        <h4 class="page-title">İstatistikler</h4>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card card-stats bg-primary text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-share-alt"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Sosyal Medya</p>
+                                    <h4 class="card-title">@ViewBag.social</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-success text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-code"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Toplam Projelerim</p>
+                                    <h4 class="card-title">@ViewBag.projeSayisi</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-info text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-external-link"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Referanslar</p>
+                                    <h4 class="card-title">@ViewBag.referansSayisi</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-warning text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-briefcase"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Deneyimlerim</p>
+                                    <h4 class="card-title">@ViewBag.toplamDeneyim</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card card-stats bg-danger text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-envelope"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Toplam Mesaj</p>
+                                    <h4 class="card-title">@ViewBag.mesajSayisi</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-teal text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-envelope-open"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Okunan Mesaj</p>
+                                    <h4 class="card-title">@ViewBag.okunanMesajlar</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-orange text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-bell"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Okunmayan</p>
+                                    <h4 class="card-title">@ViewBag.okunmayanMesajlar</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-indigo text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-star"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Yetenek Sayısı</p>
+                                    <h4 class="card-title">@ViewBag.yetenekSayisi</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card card-stats bg-dark text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-trophy"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">En İyi Yetenek</p>
+                                    <h4 class="card-title">@ViewBag.enYuksekYetenekAdi</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-pink text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-level-up"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Zirve Derece</p>
+                                    <h4 class="card-title">@ViewBag.enYuksekYetenek</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-secondary text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center"><i class="la la-lightbulb-o"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category">Gelişmekte Olan</p>
+                                    <h4 class="card-title">@ViewBag.enDüsükYetenekAdi</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stats bg-dark-green text-white">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-5"><div class="icon-big text-center text-primary"><i class="la la-line-chart"></i></div></div>
+                            <div class="col-7 d-flex align-items-center">
+                                <div class="numbers">
+                                    <p class="card-category text-muted">Taban Değer</p>
+                                    <h4 class="card-title text-primary">@ViewBag.enDüsükYetenek</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

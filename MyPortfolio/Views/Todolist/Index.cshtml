@@ -1,0 +1,113 @@
+﻿@model List<ToDoList>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .toast-message {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #28a745; /* success yeşili */
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+        z-index: 9999;
+        font-size: 15px;
+    }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+</style>
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">ToDoList</h4>
+    <div class="card">
+        <h5 class="card-header">Yapılacaklar Listesi</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <tr>
+                    <th>#</th>
+                    <th>Başlık & İçerik</th>
+                    <th>Tarih</th>
+                    <th>Yapıldı mı?</th>
+                    <th>Durum Değiştir</th>
+                    <th>Güncelle</th>
+                    <th>Sil</th>
+                </tr>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <th>@x.ToDoListId</th>
+                        <td>@x.Title</td>
+                        <td>@x.date</td>
+                        @if (x.Status == true)
+                        {
+                            <td style="color:green">Yapıldı</td>
+                            <td><a href="/Todolist/TodolistYapılmadıYap/@x.ToDoListId/" class="btn btn-outline-danger">Yapılmadı Olarak İşaretle</a></td>
+                        }
+                        else
+                        {
+                            <td style="color:red">Yapılmadı</td>
+                            <td><a href="/Todolist/TodolistYapıldıYap/@x.ToDoListId/" class="btn btn-outline-success">Yapıldı Olarak İşaretle</a></td>
+                        }
+                        <td><a href="/Todolist/TodolistUpdate/@x.ToDoListId/" class="btn btn-outline-warning">Güncelle</a></td>
+                        <td><a href="/Todolist/TodolistDelete/@x.ToDoListId/" class="btn btn-outline-danger">Sil</a></td>
+                    </tr>
+                }
+            </table>
+        </div>
+        <br />
+        <a href="/Todolist/TodolistAdd/" class="btn btn-outline-primary">Yeni Yapılacak Ekle</a>
+    </div>
+</div>
+
+
+@if (TempData["DeneyimEklendi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["DeneyimEklendi"]
+    </div>
+}
+@if (TempData["DeneyimSilindi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["DeneyimSilindi"]
+    </div>
+}
+@if (TempData["DeneyimGuncellendi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["DeneyimGuncellendi"]
+    </div>
+}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toast = document.getElementById("toast");
+        if (toast) {
+            // Göster
+            setTimeout(() => {
+                toast.classList.add("show");
+            }, 100);
+
+            // 4.5 saniye sonra gizle
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4500);
+        }
+    });
+</script>
+
+
+

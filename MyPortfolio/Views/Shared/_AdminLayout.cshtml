@@ -1,0 +1,23 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+@await Component.InvokeAsync("LayoutHeadComponentPartial")
+<body>
+    <div class="wrapper">
+        @await Component.InvokeAsync("LayoutNavbarComponentPartial")
+        @await Component.InvokeAsync("LayoutSidebarComponentPartial")
+        <div class="main-panel">
+            <div class="content">
+                <div class="container-fluid">
+                    @RenderBody()
+                </div>
+            </div>
+            @await Component.InvokeAsync("LayoutFooterComponentPartial")
+        </div>
+    </div>
+</body>
+@await Component.InvokeAsync("LayoutScriptsComponentPartial")
+</html>

@@ -1,0 +1,27 @@
+﻿@model MyPortfolio.DAL.Entities.ToDoList
+@{
+    ViewData["Title"] = "TodolistUpdate";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Yapılacak İşlem Güncelleme Sayfası</h4>
+    <form method="post">
+        <input type="hidden" asp-for="ToDoListId" />
+        <label>Başlık / İçerik</label>
+        <input type="text" asp-for="Title" class="form-control" />
+        <br />
+        <label>Resim Url</label>
+        <input type="text" asp-for="ImageUrl" class="form-control" />
+        <br />
+        <label>Tarih</label>
+        <input type="text" asp-for="date" class="form-control" />
+        <br />
+        <label>Durum</label>
+        <input type="text" class="form-control" asp-for="Status" />
+        <br />
+        <button class="btn btn-outline-dark w-100">Güncelle</button>
+    </form>
+</div>
+
+

@@ -1,0 +1,101 @@
+﻿@model List<Testimonial>
+@{
+    ViewData["Title"] = "TestimonialsList";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .toast-message {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #28a745; /* success yeşili */
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+        z-index: 9999;
+        font-size: 15px;
+    }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+</style>
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Referanslar</h4>
+    <div class="card">
+        <h5 class="card-header">Referans Listesi</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <tr>
+                    <th>#</th>
+                    <th>Ad Soyad</th>
+                    <th>Unvan</th>
+                    <th>Yorum</th>
+                    <th>Resim Yolu</th>
+                    <th>Referans Güncelle</th>
+                    <th>Referans Sil</th>
+                </tr>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <th>@x.TestimonialId</th>
+                        <td>@x.NameSurname</td>
+                        <td>@x.Title</td>
+                        <td>@x.Description</td>
+                        <td>@x.ImageUrl</td>
+                        <td><a href="/Testimonials/UpdateTestimonial/@x.TestimonialId/" class="btn btn-outline-warning">Güncelle</a></td>
+                        <td><a href="/Testimonials/DeleteTestimonial/@x.TestimonialId/" class="btn btn-outline-danger">Sil</a></td>
+                    </tr>
+                }
+            </table>
+        </div>
+        <br />
+        <a href="/Testimonials/NewTestimonial/" class="btn btn-outline-primary">Yeni Referans Ekle</a>
+    </div>
+</div>
+
+@if (TempData["ReferansEklendi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["ReferansEklendi"]
+    </div>
+}
+@if (TempData["ReferansSilindi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["ReferansSilindi"]
+    </div>
+}
+@if (TempData["ReferansGuncellendi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["ReferansGuncellendi"]
+    </div>
+}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toast = document.getElementById("toast");
+        if (toast) {
+            // Göster
+            setTimeout(() => {
+                toast.classList.add("show");
+            }, 100);
+
+            // 4.5 saniye sonra gizle
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4500);
+        }
+    });
+</script>

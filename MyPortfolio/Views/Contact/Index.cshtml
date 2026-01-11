@@ -1,0 +1,79 @@
+﻿@model MyPortfolio.DAL.Entities.Contact
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<style>
+    .toast-message {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #28a745; /* success yeşili */
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+        z-index: 9999;
+        font-size: 15px;
+    }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+</style>
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">İletişim Bilgileri Güncelleme Sayfası</h4>
+    <form method="post">
+        <input type="hidden" asp-for="ContactId" />
+        <label>Başlık</label>
+        <input type="text" asp-for="Title" class="form-control" />
+        <br />
+        <label>İletişim Açıklama</label>
+        <input type="text" asp-for="Description" class="form-control" />
+        <br />
+        <label>Telefon</label>
+        <input type="text" asp-for="Phone" class="form-control" />
+        <br />
+        <label>Mail</label>
+        <input type="text" asp-for="Mail" class="form-control" />
+        <br />
+        <label>Adres</label>
+        <input type="text" asp-for="Adress" class="form-control" />
+        <br />
+        <button class="btn btn-outline-dark w-100">Güncelle</button>
+    </form>
+</div>
+
+
+@if (TempData["İletisimGuncellendi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["İletisimGuncellendi"]
+    </div>
+}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toast = document.getElementById("toast");
+        if (toast) {
+            // Göster
+            setTimeout(() => {
+                toast.classList.add("show");
+            }, 100);
+
+            // 4.5 saniye sonra gizle
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4500);
+        }
+    });
+</script>
+

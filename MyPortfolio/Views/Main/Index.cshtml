@@ -1,0 +1,20 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+@await Component.InvokeAsync("_HeadComponentPartial")
+<body id="top">
+    @await Component.InvokeAsync("_NavbarComponentPartial")
+    @await Component.InvokeAsync("_FeatureComponentPartial")
+    <section id="about" class="s-about target-section">
+        @await Component.InvokeAsync("_AboutComponentPartial")
+        @await Component.InvokeAsync("_ExperienceComponentPartial")
+    </section> 
+    @await Component.InvokeAsync("_ProjectComponentPartial")
+    @await Component.InvokeAsync("_TestimonialsComponentPartial")
+    @await Component.InvokeAsync("_StatisticComponentPartial")
+    @await Component.InvokeAsync("_ContactComponentPartial")
+    @await Component.InvokeAsync("_FooterAndScriptsComponentPartial")
+</body>
+</html>

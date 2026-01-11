@@ -1,0 +1,32 @@
+﻿<div class="row narrow section-intro has-bottom-sep">
+    <div class="col-full text-center">
+        <h3>Hakkımda</h3>
+        <h1>@ViewBag.title</h1>
+        <p class="lead">@ViewBag.subDesc</p>
+    </div>
+</div>
+
+<div class="row about-content">
+
+    <div class="col-six tab-full left">
+        <h3>Ben Kimim!</h3>
+
+        <p>
+            @ViewBag.details
+        </p>
+    </div>
+
+    @await Component.InvokeAsync("_SkillComponentPartial")
+
+</div>
+
+<div class="row about-content about-content--buttons">
+
+    <div class="col-six tab-full left">
+        <a href="#0" class="btn btn--primary full-width">CV'mi İndir</a>
+    </div>
+    <div class="col-six tab-full right">
+        <a href="#contact" class="btn full-width">Benimle İletişime Geç</a>
+    </div>
+
+</div> 

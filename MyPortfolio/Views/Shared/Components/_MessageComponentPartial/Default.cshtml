@@ -1,0 +1,81 @@
+﻿@model MyPortfolio.DAL.Entities.Message
+<style>
+    .toast-message {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #28a745; /* success yeşili */
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+        z-index: 9999;
+        font-size: 15px;
+    }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+</style>
+<div class="col-eight tab-full contact__form">
+    <form  method="post" asp-controller="Message" asp-action="SendMessage">
+        <fieldset>
+
+            <div class="form-field">
+                <input asp-for="NameSurname" type="text" id="contactName" placeholder="Adınız" value="" minlength="2" required="" aria-required="true" class="full-width">
+            </div>
+            <div class="form-field">
+                <input  asp-for="Mail" type="email" id="contactEmail" placeholder="Mail Adresiniz" value="" required="" aria-required="true" class="full-width">
+            </div>
+            <div class="form-field">
+                <input asp-for="Subject" type="text" id="contactSubject" placeholder="Konu" value="" class="full-width">
+            </div>
+            <div class="form-field">
+                <textarea asp-for="MessageDetails" id="contactMessage" placeholder="Mesajınız" rows="10" cols="50" required="" aria-required="true" class="full-width"></textarea>
+            </div>
+            <div class="form-field">
+                <button class="full-width btn--primary">Gönder</button>
+                <div class="submit-loader">
+                    <div class="text-loader">Gönderiliyor...</div>
+                    <div class="s-loader">
+                        <div class="bounce1"></div>
+                        <div class="bounce2"></div>
+                        <div class="bounce3"></div>
+                    </div>
+                </div>
+            </div>
+
+        </fieldset>
+    </form>
+
+</div>
+
+@if (TempData["MessageSending"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["MessageSending"]
+    </div>
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toast = document.getElementById("toast");
+        if (toast) {
+            // Göster
+            setTimeout(() => {
+                toast.classList.add("show");
+            }, 100);
+
+            // 4.5 saniye sonra gizle
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4500);
+        }
+    });
+</script>

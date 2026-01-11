@@ -1,0 +1,71 @@
+﻿@model MyPortfolio.DAL.Entities.About
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .toast-message {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #28a745; /* success yeşili */
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+        z-index: 9999;
+        font-size: 15px;
+    }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+</style>
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Hakkımda Güncelleme Sayfası</h4>
+    <form method="post">
+        <input type="hidden" asp-for="AboutId" />
+        <label>Başlık</label>
+        <input type="text" asp-for="Title" class="form-control"/>
+        <br />
+        <label>Pozisyon</label>
+        <input type="text" asp-for="SubDescription" class="form-control" />
+        <br />
+        <label>Hakkımda Açıklama</label>
+        <textarea rows="5" asp-for="Details" class="form-control"></textarea>
+        <br />
+        <button class="btn btn-outline-dark w-100">Güncelle</button>
+    </form>
+</div>
+
+
+@if (TempData["HakkimdaGuncellendi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["HakkimdaGuncellendi"]
+    </div>
+}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toast = document.getElementById("toast");
+        if (toast) {
+            // Göster
+            setTimeout(() => {
+                toast.classList.add("show");
+            }, 100);
+
+            // 4.5 saniye sonra gizle
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4500);
+        }
+    });
+</script>

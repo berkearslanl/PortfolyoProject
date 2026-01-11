@@ -1,0 +1,50 @@
+﻿@model List<Message>
+@{
+    ViewData["Title"] = "MessageList";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Mesajlar</h4>
+    <div class="card">
+        <h5 class="card-header">Mesaj Listesi</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <tr>
+                    <th>#</th>
+                    <th>Ad Soyad</th>
+                    <th>Konu</th>
+                    <th>Mail</th>
+                    <th>Mesaj İçeriği</th>
+                    <th>Tarih</th>
+                    <th>Okundu mu?</th>
+                    <th></th>
+                </tr>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <th>@x.MessageId</th>
+                        <td>@x.NameSurname</td>
+                        <td>@x.Subject</td>
+                        <td>@x.Mail</td>
+                        <td>@x.MessageDetails</td>
+                        <td>@x.SendDate</td>
+                        
+                        @if (x.IsRead==true)
+                        {
+                            <td style="color:green">Okundu</td>
+                            <td><a href="/Message/MessageNotRead/@x.MessageId/" class="btn btn-outline-danger">Okunmadı Yap</a></td>
+                        }
+                        else
+                        {
+                            <td style="color:red">Okunmadı</td>
+                            <td><a href="/Message/MessageRead/@x.MessageId/" class="btn btn-outline-success">Okundu Yap</a></td>
+                        }
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,37 @@
+﻿@using MyPortfolio.DAL.Entities
+@model List<Testimonial>
+<section id="testimonials" class="s-testimonials target-section">
+    <div class="s-testimonials">
+
+        <div class="overlay"></div>
+
+        <div class="row testimonials-header">
+            <div class="col-full">
+                <h1 class="h02">İnsanlar ne söylüyor?</h1>
+            </div>
+        </div>
+
+        <div class="row testimonials">
+
+            <div class="col-full testimonials__slider">
+
+                @foreach (var x in Model)
+                {
+                    <div class="testimonials__slide">
+                        <img src="@x.ImageUrl" alt="Author image" class="testimonials__avatar">
+                        <p>
+                            @x.Description
+                        </p>
+                        <div class="testimonials__author h06">
+                            @x.NameSurname
+                            <span>@x.Title</span>
+                        </div>
+                    </div>
+                }
+
+            </div> <!-- end testimonials__slider -->
+
+        </div> <!-- end testimonials -->
+
+    </div>
+</section>

@@ -1,0 +1,21 @@
+﻿@model MyPortfolio.DAL.Entities.Skill
+@{
+    ViewData["Title"] = "NewSkill";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Yeni Yetenek Ekleme Sayfası</h4>
+    <form method="post">
+        <label>Yetenek Adı</label>
+        <input type="text" asp-for="Title" class="form-control" />
+        <br />
+        <label>Yetenek Derecesi</label>
+        <input type="text" asp-for="Value" class="form-control" />
+        <br />
+        <button class="btn btn-outline-dark w-100">Ekle</button>
+    </form>
+</div>
+

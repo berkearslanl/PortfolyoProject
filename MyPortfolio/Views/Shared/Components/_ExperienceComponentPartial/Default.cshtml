@@ -1,0 +1,32 @@
+﻿@using MyPortfolio.DAL.Entities
+@model List<Experience>
+<div class="row about-content about-content--timeline">
+
+    <div class="col-full text-center">
+        <h3>İş Deneyimlerim</h3>
+    </div>
+
+    @foreach (var x in Model)
+    {
+        <div class="col-six tab-full left">
+            <div class="timeline">
+
+                <div class="timeline__block">
+                    <div class="timeline__bullet"></div>
+                    <div class="timeline__header">
+                        <p class="timeline__timeframe">@x.WorkDate</p>
+                        <h3>@x.Head</h3>
+                        <h5>@x.Title</h5>
+                    </div>
+                    <div class="timeline__desc">
+                        <p>@x.Description</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+
+
+
+</div> 

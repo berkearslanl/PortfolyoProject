@@ -1,0 +1,102 @@
+﻿@model List<Portfolio>
+@{
+    ViewData["Title"] = "PortfolioList";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .toast-message {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background-color: #28a745; /* success yeşili */
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s ease;
+        z-index: 9999;
+        font-size: 15px;
+    }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+</style>
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Portfolyo</h4>
+    <div class="card">
+        <h5 class="card-header">Proje Listesi</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered" style=" table-layout: fixed;">
+                <tr>
+                    <th>#</th>
+                    <th>Proje Adı</th>
+                    <th>Kullanılan Teknolojiler</th>
+                    <th>Resim Yolu</th>
+                    <th>Proje Link</th>
+                    <th>Proje Güncelle</th>
+                    <th>Proje Sil</th>
+                </tr>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <th>@x.PortfolioId</th>
+                        <td>@x.Title</td>
+                        <td>@x.SubTitle</td>
+                        <td>@x.ImageUrl</td>
+                        <td>@x.Url</td>
+                        <td><a href="/Portfolio/UpdateProject/@x.PortfolioId/" class="btn btn-outline-warning">Güncelle</a></td>
+                        <td><a href="/Portfolio/DeleteProject/@x.PortfolioId/" class="btn btn-outline-danger">Sil</a></td>
+                    </tr>
+                }
+            </table>
+        </div>
+        <br />
+        <a href="/Portfolio/NewProject/" class="btn btn-outline-primary">Yeni Proje Ekle</a>
+    </div>
+</div>
+
+@if (TempData["PortfolyoEklendi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["PortfolyoEklendi"]
+    </div>
+}
+@if (TempData["PortfolyoSilindi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["PortfolyoSilindi"]
+    </div>
+}
+@if (TempData["PortfolyoGuncellendi"] != null)
+{
+    <div id="toast"
+         class="toast-message">
+        @TempData["PortfolyoGuncellendi"]
+    </div>
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toast = document.getElementById("toast");
+        if (toast) {
+            // Göster
+            setTimeout(() => {
+                toast.classList.add("show");
+            }, 100);
+
+            // 4.5 saniye sonra gizle
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 4500);
+        }
+    });
+</script>

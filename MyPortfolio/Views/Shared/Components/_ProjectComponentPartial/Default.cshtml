@@ -1,0 +1,104 @@
+﻿@using MyPortfolio.DAL.Entities
+@model List<Portfolio>
+<style>
+    .item-folio__project-link {
+        position: absolute;
+        z-index: 20;
+}
+
+    .no-link-toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #111;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 6px;
+        font-size: 14px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .3s ease;
+        z-index: 9999;
+    }
+
+        .no-link-toast.show {
+            opacity: 1;
+        }
+
+    .item-folio__project-link.no-link {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+</style>
+<section id="works" class="s-works target-section">
+
+    <div class="row narrow section-intro has-bottom-sep">
+        <div class="col-full">
+            <h3>Portfolyom</h3>
+            <h1>Projelerime Göz Atın!</h1>
+
+            <p class="lead">Geliştirdiğim en güncel projeler ve üzerinde çalıştığım teknolojiler. Daha fazlası ve kaynak kodlar için beni GitHub üzerinden takip edebilirsiniz.</p>
+        </div>
+    </div>
+
+    <div class="row masonry-wrap">
+        <div class="masonry">
+
+            @foreach (var x in Model)
+            {
+                <div class="masonry__brick">
+                    <div class="item-folio">
+
+                        <div class="item-folio__thumb">
+                            <a href="@x.ImageUrl" class="thumb-link" title="The Beetle Car" data-size="1050x700">
+                                <img src="@x.ImageUrl"
+                                     srcset="@x.ImageUrl 1x, @x.ImageUrl 2x" alt="@x.Title">
+                                <span class="shadow-overlay"></span>
+                            </a>
+                        </div>
+
+                        <div class="item-folio__text">
+                            <h3 class="item-folio__title">
+                                @x.Title
+                            </h3>
+                            <p class="item-folio__cat">
+                                @x.SubTitle
+                            </p>
+                        </div>
+
+                        @* <a href="@x.Url" class="item-folio__project-link" title="Project link">
+                            <i class="im im-link"></i>
+                        </a> *@
+                        <a href="@(string.IsNullOrWhiteSpace(x.Url) ? "javascript:void(0);" : x.Url)"
+                           class="item-folio__project-link @(string.IsNullOrWhiteSpace(x.Url) ? "no-link" : "")"
+                           target="@(string.IsNullOrWhiteSpace(x.Url) ? "" : "_blank")"
+                           onclick="event.stopPropagation(); @(string.IsNullOrWhiteSpace(x.Url) ? "showNoLinkToast();" : "")">
+                            <i class="im im-link"></i>
+                        </a>
+
+                        <div class="item-folio__caption">
+                            <p>@x.Description</p>
+                        </div>
+
+                    </div> <!-- end item-folio -->
+                </div>
+            }
+
+        </div>
+    </div> <!-- end masonry -->
+
+</section> <!-- end works -->
+<div id="noLinkToast" class="no-link-toast">
+    Bu proje için henüz canlı bir bağlantı bulunmuyor.
+</div>
+<script>
+    function showNoLinkToast() {
+        const toast = document.getElementById("noLinkToast");
+
+        toast.classList.add("show");
+
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 2500);
+    }
+</script>

@@ -1,0 +1,25 @@
+﻿@model MyPortfolio.DAL.Entities.Experience
+@{
+    ViewData["Title"] = "UpdateExperience";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Deneyim Güncelleme Sayfası</h4>
+    <form method="post">
+        <input  type="hidden" asp-for="ExperienceId"/>
+        <label>Şirket / Kurum Adı</label>
+        <input type="text" asp-for="Head" class="form-control" />
+        <br />
+        <label>Poziyon / Unvan Adı</label>
+        <input type="text" asp-for="Title" class="form-control" />
+        <br />
+        <label>Çalışma Aralığı</label>
+        <input type="text" asp-for="WorkDate" class="form-control" />
+        <br />
+        <label>Deneyim Açıklaması</label>
+        <textarea class="form-control" asp-for="Description"></textarea>
+        <br />
+        <button class="btn btn-outline-dark w-100">Güncelle</button>
+    </form>
+</div>
